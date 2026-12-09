@@ -1,0 +1,216 @@
+@import url("colours.css");
+@import url("fonts.css");
+
+html {
+    background-color: var(--navyblue);
+    width: 100%;
+
+    justify-items: center;
+    overflow-x: clip;
+}
+
+body {
+    border-top: 0;
+    border-bottom: 0;
+
+    width: 1200px; 
+    height: fit-content;
+    
+    display: flex;
+    flex-direction: column;
+
+    overflow-x: visible;
+    align-items: flex-start;
+}
+
+header, #main-area {
+    padding-left: 40px;
+    padding-right: 40px;
+    width: 100%;
+}
+
+header {
+    z-index: 1;
+    height: 12em;
+    display: flex;
+    align-items: flex-end;
+    h3 { padding: 1.2em;}
+    
+    #header-image {
+        height: inherit;
+        img {
+            position: relative;
+            height: 100%;
+        }
+    }
+}
+
+#main-area {
+    width: 100%;
+    max-height: 100%;
+    padding-top: 1.2em;
+    padding-bottom: 1.2em;
+
+    display: grid;
+    grid-template-columns: 360px auto;
+    grid-template-areas: "select images";
+    column-gap: 20px;
+
+    align-items: center;
+}
+
+/* ALBUM LEFT SIDE SECTION */
+
+#album-select {
+    grid-area: select;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+
+    padding: 0.6em;
+    padding-top: 3em;
+    border: 0.6em solid var(--dustyblue);
+    border-radius: 4em 0.6em 0.6em 0.6em;
+
+    box-shadow: inset 0em 0em 2em var(--darkblue);
+
+    h2 {
+        text-align: center;
+        color: var(--lightdustyblue);
+    }
+}
+#album-holder {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.2em;
+
+    .album {
+        width: random(70%, 100%);
+        height: fit-content;
+        background-color: var(--darkblue);
+        box-shadow: inset 0.1em 0.1em 0.4em var(--navyblue);
+
+        padding: 0.5em;
+        padding-left: 1.2em;
+        cursor: pointer;
+
+        border-radius: 1.2em 0 0 1.2em;
+        border-radius: 0 2em 2em 0;
+
+        transition: box-shadow 0.2s ease;
+
+        &:hover {
+        box-shadow: inset 0.1em 0.1em 0.4em var(--navyblue),
+                    inset 0 0 1.2em var(--mediumblue);            
+        }
+        &.selected {
+            box-shadow: inset 0.1em 0.1em 0.4em var(--navyblue),
+                    inset 0 0 1.2em var(--lightdustyblue); 
+            h3 { color: var(--lightblue);} 
+        }
+    }
+}
+
+
+/* IMAGES SECTION */
+
+#images-holder {
+    background-color: var(--dustyblue);
+
+    grid-area: images;
+    width: 100%;
+    height: calc(100vh - 13.5em);
+    overflow-y: auto;
+    box-shadow: inset 0.1em 0.1em 0.4em var(--navyblue),
+                inset 0 0 1.2em var(--darkblue);
+
+    border-radius: 0.4em;
+    padding: 0.6em;
+}
+
+#images-full {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap: 1.2em;
+
+    .image-card {
+        display: none;
+    }
+
+    &.bennie .image-card.bennie, 
+    &.illustration .image-card.illustration,
+    &.layout .image-card.layout,
+    &.deco .image-card.deco,
+    &.sketch .image-card.sketch {
+        width: auto;
+        max-height: 250px;
+
+        display: grid;
+        grid-template-areas: "one";
+
+        border-radius: 0.6em;
+
+        justify-items: center;
+        align-items: center;
+
+        background-color: var(--navyblue);
+        &.sketch {
+            background-color: white;
+        }
+        
+        img, .image-card-gradient, .image-card-desc {
+            grid-area: one;
+            height: 100%;
+            width: 100%;
+            border-radius: inherit;
+        }
+
+        img {
+            position: relative;
+            max-height: inherit;
+            object-fit: contain; 
+        }
+
+        .image-card-gradient, .image-card-desc {
+            z-index: 1;
+            transition: opacity 0.4s ease;
+            opacity: 0;
+        }
+
+        .image-card-gradient {
+            background-image: linear-gradient(to bottom, #08457300 0%, var(--navyblue) 100%);
+        }
+
+        .image-card-desc {
+            display: flex;
+            align-items: flex-end;
+            max-width: 100%;
+
+            p {
+                max-width: inherit;
+            }
+
+            padding: 1.2em;
+        }
+
+        &:hover {
+            .image-card-gradient, .image-card-desc {
+                opacity: 1;
+            }
+        }
+    }
+
+    &:not(.spoilers) .image-card.spoilers {
+        display: none;
+    }
+}
+
+footer {
+    float: bottom;
+}

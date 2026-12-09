@@ -1,0 +1,233 @@
+@import url("colours.css");
+@import url("fonts.css");
+
+html {
+    background-color: var(--navyblue);
+    width: 100%;
+
+    justify-items: center; /* body in center now */
+}
+
+body {
+    width: 1200px;
+    #hero, #section-1, #chapter-list {
+        width: 100%; 
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+    display: flex;
+    flex-direction: column;
+}
+
+#hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding-top: 6em;
+
+    height: 20em;
+    box-shadow: inset 0 0 2em 1em var(--navyblue);
+    
+    h1 {
+        color: white;
+        line-height: 0.5em;
+        text-shadow: 0 0.01em 0.1em var(--navyblue);
+        
+        z-index: 1;
+    }
+    h3 {
+        color: var(--lightblue);
+    }
+    img {
+        width: 540px;
+        transform: scaleX(-1) scaleY(-1);
+    }
+}
+
+#main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-top: 0.3em solid var(--lightblue);
+     /* inset | offset-x | offset-y | blur-radius | spread-radius | color */
+    box-shadow: inset 0 0em 3em 0em var(--mediumblue);
+    border-radius: 4em 4em 0.2em 0.2em;
+    border-bottom: 0.5em solid var(--lightblue);
+}
+
+#section-1 {
+    display: grid;
+    width: 100%;
+
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    
+    justify-content: center;
+    justify-items: center;
+    align-items: flex-start;
+    
+    .page-card {
+        display: grid;
+        grid-template-areas: "one";
+        width: 100%;
+
+        .card-image, .card-text {
+            grid-area: one;
+        }
+        
+        .card-image { /* If i can't figure it out just use javascript */
+            display: grid;
+            grid-template-areas: "oneimage";
+        }
+        .nothover, .hover { 
+            grid-area: oneimage; 
+            width: 100%;
+        }
+
+        .nothover { opacity: 1; }
+        .hover { 
+            opacity: 0; 
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .card-text {
+            align-self: center;
+            justify-self: center;
+
+            text-align: center;
+
+            h1, p {
+                opacity: 0;
+                color: var(--navyblue);    
+                paint-order: stroke fill;
+                transition: opacity 0.3s ease-in-out;
+            }
+
+            h1 {
+                text-shadow: 0 2px 0.2em var(--lightblue);
+                font-size: 6em;
+            }
+            p { 
+                font-size: 1.4em;
+                text-shadow: 0 1px 0.3em var(--lightblue); 
+                -webkit-text-stroke: 0.1em var(--lightblue);
+                paint-order: stroke fill;
+            }
+        }
+        &:hover {
+            h1, p, .hover { opacity: 1; }
+        }
+    }
+    padding-top: 6em;
+    padding-bottom: 4em;
+}
+
+#chapter-list {
+    padding-top: 6em;
+    padding-bottom: 4em;
+    display: grid;
+    grid-template-areas: "text list";
+    grid-template-columns: 360px auto;
+
+    gap: 20px;
+
+    color: var(--lightblue);
+    box-shadow: inset 0 2em 1.5em -2em var(--darkblue);
+}
+
+#chapter-other, #chapter-holder {
+    min-height: 200px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+#chapter-holder {
+    grid-area: list;
+    padding: 1.2em;
+    box-shadow: inset 0 0em 3em 0em var(--darkblue);
+    border-radius: 2em 2em 0.2em 0.2em;
+}
+
+#chapter-all {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+}
+
+
+#chapter-other {
+    grid-area: text;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: visible;
+
+    padding-left: 1.2em;
+
+    h1 {
+        font-size: 4.8em;
+        color: white;
+        text-shadow: 0 0.01em 0.1em var(--mediumblue);
+    }
+
+    #chapter-image {
+        width: 100%;
+        display: flex;
+        height: 100%;
+
+        justify-content: flex-start;
+        align-items: flex-end;
+        padding: 1.2em;
+
+        img { 
+            width: 70%; 
+            rotate: 65deg;
+        }
+    }
+}
+
+.chapter-card {
+    padding: 2em;
+    padding-top: 0.2em;
+    padding-bottom: 0.2em;
+    border-bottom: 2px solid var(--darkblue);
+    margin-right: 20px;
+
+    display: grid;
+    grid-template-columns: 4em auto 10em;
+    align-items: center;
+    
+    gap: 20px;
+
+    h1 { 
+        font-size: 8em; 
+        text-shadow: 0 0.01em 0.1em var(--mediumblue);
+    
+    }
+    &:last-child {
+        border-bottom: 0;
+    }
+    
+}
+
+footer {
+    background-color: var(--navyblue);
+    display: flex;
+
+    justify-content: space-between;
+
+    text-align: center;
+    align-items: center;
+    
+    width: 100%;
+    padding: 2em;
+    padding-top: 0;
+    padding-bottom: 0;
+    height: 3.4em;
+
+    color: var(--lightdustyblue);
+}

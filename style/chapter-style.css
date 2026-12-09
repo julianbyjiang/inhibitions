@@ -1,0 +1,273 @@
+@import url("colours.css");
+@import url("fonts.css");
+
+html {
+    background-color: var(--navyblue);
+    font-size: 12pt;
+    width: 100%;
+
+    justify-items: center; /* body in center now */
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+    width: 1200px; /* 1200px required */
+    height: 100vh;
+}
+
+h2 {
+    color: var(--lightblue);
+    font-family: "Gentium Book Plus", serif;
+    font-size: 1.8em;
+}
+
+#main-grid {
+    display: grid;
+
+    /*grid-template-columns: 170px 930px;*/
+    grid-template-columns: repeat(6, calc((1200px / 6) - 20px));
+    grid-template-columns: repeat(6, 170px);
+    /*grid-template-columns: repeat(6, calc((100% / 6) - 20px)); */
+
+    grid-template-areas: "side story story story story story";
+    padding-top: 1.2em;
+    padding-bottom: 0em;
+    column-gap: 20px;
+
+    justify-content: center;
+    
+    width: 100%;
+    max-height: calc(100vh - 3.4em);
+}
+
+
+#snow-top, #snow-bottom {
+    position: relative;
+    z-index: 2;
+    width: calc((((100% / 6) - 20px) * 5) + 20px); /* there's gotta be an easier equation for this.. I might just be dumb */
+    width: 928px;
+}
+
+#snow-top {
+    transform: scaleX(-1) scaleY(-1);
+}
+
+#snow-bottom {
+    position: fixed;
+    bottom: 3.4em;
+    /*display: none;*/
+}
+
+#story-area {
+    grid-area: story;
+    width: 100%;
+    height: 100%;
+    max-height: calc(100vh - 3.4em); /* -13 em without snow */
+    overflow-y: auto;
+
+    padding-top: 5em;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0em;
+}
+
+#title-area {
+    display: flex;
+    flex-direction: row;
+    gap: 1em;
+    justify-content: flex-start;
+    align-items: baseline;
+    overflow: visible;
+
+    height: 5em;
+
+    margin-top: 1.2em;
+    z-index: 3;
+    padding-left: 1.2em;
+    padding-right: 1.2em;
+
+    h1, h2 {
+        color: white;
+        text-shadow: 0 0.03em 0.03em var(--navyblue);
+    }
+    h2 {
+        text-shadow: 0 0.06em 0.08em var(--navyblue);
+        padding-bottom: 1em;
+    }
+}
+
+#fixed-text-area {
+    width: 100%;
+    /* max-height: 26.75em; */
+    max-height: calc(100vh - 13em); /* -13 em without snow */
+    overflow-y: auto;
+}
+
+#entire-text {
+    display: flex;
+    flex-direction: column;
+
+    padding: 2.5em;
+    padding-top: 0.5em;
+    padding-bottom: 3.4em;
+
+    height: fit-content;
+
+    p { width: 67%; }
+
+    /* dialogue, description, thought */
+    .dlg, .dsc, .tht {
+        display: flex;
+        width: 100%;
+        margin-top: 0.5em;
+        margin-bottom: 0.75em;
+    }
+
+    .dlg, .tht {
+        justify-content: flex-end;
+        text-align: right;
+    }
+
+    .dsc, .dlg, .tht { /* or remove for dlg and tht*/
+        justify-content: flex-start;
+        text-align: left;
+    }
+    .dlg p {
+        color: white;
+    }
+
+    .tht {
+        p { font-style: italic; }
+    }
+
+    .btn {
+        display: flex;
+        justify-content: center;
+        align-content: center;
+        width: 100%;
+        a {
+            width: 10em;
+            font-size: 1.2em;
+
+            background-color: var(--darkblue);
+            color: var(--lightdustyblue);
+            box-shadow: inset 0 0 0.4em 0.1em var(--lightdustyblue);
+
+            &:hover {
+                color: white;
+                box-shadow: inset 0 0 0.4em 0.2em var(--lightcyan);
+            }
+
+            border-radius: 3em;
+            border-radius: 4em 3.4em 3.6em 3em;
+            height: 2em;
+
+            text-align: center;
+            align-content: center;
+        }
+    }
+}
+
+.drawing {
+    opacity: 30%;
+    transition: opacity 0.5s ease-in-out;
+
+    &:hover {
+        opacity: 100%;
+    }
+}
+
+#pigeon-dead-img {
+    position: relative;
+    z-index: 0;
+    align-self: center;
+    width: 600px;
+    
+    margin: 1em;
+}
+
+aside {
+    grid-area: side;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* space-between */
+
+    background-image: linear-gradient(var(--navyblue) 0%, var(--darkblue) 20%, var(--navyblue) 80%);
+    border-radius: 0 10em 0 0;
+
+    padding: 1.2em;
+    padding-top: 5em;
+
+    text-align: left;
+}
+
+@keyframes fadeInAndOut {
+    0% { opacity: 1 } 
+    80% { opacity: 1 }
+    100% { opacity: 30% }
+}
+
+aside, footer {
+    animation: fadeInAndOut 4s ease-in-out;
+
+    opacity: 30%;
+    transition: opacity 0.3s ease-in-out;
+
+    &:hover {
+        opacity: 100%;
+    }
+}
+
+#aside-top {
+    display: flex;
+
+    margin-top: 6.5em;
+    height: fit-content;
+
+    #inhibitions {
+        font-size: 2.8em;
+        color: var(--lightblue);
+        text-shadow: 0 0.01em 0.1em var(--navyblue);
+    }
+}
+
+#aside-bottom {
+    height: 100%;
+    padding-top: 1.2em;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    #middle, #bottom {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start; 
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            font-size: 1.2em;
+
+            a {
+                color: var(--lightdustyblue);
+            }
+            a:hover, .selected {
+                color: var(--lightblue);
+            }
+            a.wip {
+                color: var(--dustyblue);
+                &:hover { color: var(--dustyblue); }
+            }
+        }
+    }
+
+    #bottom {
+        justify-content: flex-end;
+    }
+}

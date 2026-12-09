@@ -1,0 +1,239 @@
+@import url("colours.css");
+@import url("fonts.css");
+
+
+
+h1 {
+    color: white;
+}
+
+h2 {
+    font-family: "Comforter Brush", cursive;
+    font-size: 3.8em;
+    color: white;
+}
+
+h1, h3 {
+    line-height: 0.8em;
+    /* offset-x | offset-y | blur-radius | color */
+    text-shadow: 0 0.01em 0.1em var(--navyblue);
+    /* i got from https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-shadow */
+}
+h3 {
+    color: var(--lightdustyblue);
+    line-height: 1.2em;
+}
+
+a {
+    text-decoration: none;
+    color: var(--lightdustyblue);
+}
+
+a:hover {
+    color: var(--lightblue);
+}
+
+p {
+    color: var(--lightblue);
+}
+
+html {
+    background-color: var(--navyblue);
+    width: 100%;
+
+    justify-items: center; /* body in center now */
+    overflow-x: clip;
+}
+
+body {
+    width: 1200px; /* required */
+    min-height: 100vh;
+    height: fit-content;
+    
+    display: grid;
+    grid-template-areas: "one";
+
+    overflow-x: visible;
+    align-items: flex-start;
+}
+
+#about-section, #gallery-section, footer {
+    z-index: 1;
+}
+
+#main-flow {
+    grid-area: one;
+    overflow-y: clip; /* clips the bennie image */
+}
+
+#main-flow {
+    width: 100%;
+
+    #hero, #about-section, #gallery-section {
+        width: 100%;
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+    height: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-content: center;
+
+    overflow-x: visible;
+}
+
+#hero {
+    height: 100vh;
+    min-height: 200px;
+    max-height: 1000px;
+
+    display: grid;
+    grid-template-areas: 1fr;
+    grid-template-areas: "one";
+
+    gap: 20px;
+
+    overflow: visible;
+
+    h3 {
+        color: var(--lightblue);
+        padding-bottom: 0.6em;
+    }
+    box-shadow: inset 0em -4em 4em 0em var(--navyblue);
+
+    #hero-text, #side-profile{ 
+        grid-area: one;
+        position: relative;
+        width: inherit;
+        height: inherit;
+        max-height: inherit;
+    }
+
+    #hero-text {
+        display: flex;
+        flex-direction: column;
+
+        justify-content: flex-end;
+        padding-bottom: 2em;
+    }
+    #buttons {
+        display: flex;
+    /*width: 170px; /* to follow my 6 column thing */
+        width: fit-content;
+        gap: 20px;
+    }
+}
+
+#side-profile { /* Bennie's side profile image */
+    display: grid;
+    grid-template-areas: "image";
+    .nothover, .hover {
+        position: absolute;
+        width: 100%;
+        right: -20%;
+        top: calc(-5% - 4em);
+        grid-area: image;
+    }
+    .nothover { opacity: 1; }
+    .hover { 
+        opacity: 0; 
+        transition: opacity 0.3s ease-in-out;
+    }
+}
+
+#about-section {
+
+    /*border: 1px solid red;*/
+    height: 100%;
+
+    padding-top: 8em;
+    padding-bottom: 6em;
+
+    display: grid;
+    grid-template-columns: calc(50% - 10px) calc(50% - 10px);
+    grid-template-areas: "images text";
+
+    column-gap: 20px;
+
+    .btn, p {
+        margin-top: 1em;
+        align-self: flex-start;
+    }
+
+    h2, p {
+        text-shadow: 0 0 0.2em var(--navyblue), 0 0 0.2em var(--navyblue), 0 0 0.2em var(--navyblue), 0 0 0.2em var(--navyblue), 0 0 0.2em var(--navyblue), 0 0 0.2em var(--navyblue), 0 0 0.2em var(--navyblue); 
+    }
+    #about-images {
+        grid-area: images;
+        display: grid;
+        
+        grid-template-columns: repeat(3, 170px);
+        grid-template-areas: "one one one";
+        column-gap: 20px;
+
+        img {
+            grid-area: one;
+            position: relative;
+            width: 100%;
+            align-self: center;
+        }
+    }
+
+    #about-text {
+        grid-area: text;
+        display: flex;
+        flex-direction: column;
+        gap: 1.2em;
+
+        padding-left: 1.2em;
+        height: 60%;
+
+        align-self: center;
+
+        justify-content: space-evenly; /* or flex start? */
+
+    }
+}
+
+#gallery-section {
+    height: fit-content;
+
+    display: grid;
+    grid-template-columns: 360px auto;
+    column-gap: 20px;
+    grid-template-areas: "text images";
+
+    padding-top: 3em;
+    padding-bottom: 3em;
+
+    #gallery-text {
+        grid-area: text;
+
+        display: flex;
+        flex-direction: column;
+        gap: 1.2em;
+
+        justify-content: space-evenly;
+
+        padding-right: 1.2em;
+        
+        .btn { align-self: flex-start; }
+    }
+
+    #gallery-images {
+        grid-area: images;
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+
+        align-items: center;
+
+        img { 
+            max-width: 170px;
+            max-height: 170px;
+        }
+    }
+}

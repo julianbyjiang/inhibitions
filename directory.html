@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html lang="en-ca" class="page-scrollbar"> 
+    <head>
+        <!-- GBDA228 Final Project by Julian Jiang -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Directory :: Inhibitions by Julian Jiang</title>
+
+        <link rel="stylesheet" href="style/directory-style.css">
+        <!--
+        Code copied from: https://www.w3schools.com/html/html_favicon.asp
+        Author: w3schools
+        Name: HTML Favicon
+        Description: I used it to change the Favicon of my website.
+        Date retrieved: Dec 8, 2026
+
+        I also used www.favicon.cc to make the ico
+        -->  
+        <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    </head>
+    
+    <body>
+        <div id="hero" class="radial-darkblue-bg">
+            <h1>Directory</h1>
+            <img id="snow-top" src="SVG/snow-pile-blue.svg" role="img" alt="A vector pile of snow."/>
+            <h3>Find your path.</h3>
+        </div>
+
+        <div id="main">
+        <div id="section-1">
+            <a href="index.html" id="home-button" class="page-card"> <!-- grid with only 1 cell -->
+                <div class="card-image"> <!-- another grid with only 1 cell -->
+                    <img class="nothover" id="home-nothover" src="images/drawings/window.PNG" alt="A graphic of the silhouette of a window."/>
+                    <img class="hover" id="home-hover" src="images/drawings/window_shine.PNG" alt="A graphic of the silhouette of a window that is glowing."/>
+                    <!-- only one visible at a time -->
+                </div>
+                <div class="card-text"> <!-- flex column -->
+                    <h1>Home</h1>
+                    <p>Return to the beginning.</p> <!-- appear on hover -->
+                </div>
+            </a>
+            <a href="about.html" id="about-button" class="page-card"> <!-- grid with only 1 cell -->
+                <div class="card-image"> <!-- another grid with only 1 cell -->
+                    <img class="nothover" id="about-nothover" src="images/drawings/window.PNG" alt="A drawing of the back of a young woman's (Bennie's) head."/>
+                    <img class="hover" id="about-hover" src="images/drawings/window_shine.PNG" alt="A portrait of a young woman (Bennie) staring face on."/>
+                    <!-- only one visible at a time -->
+                </div>
+                <div class="card-text"> <!-- flex column -->
+                    <h1>About</h1>
+                    <p>Peek behind the curtains.</p> <!-- appear on hover -->
+                </div>
+            </a>
+            <a href="gallery.html" id="gallery-button" class="page-card"> <!-- grid with only 1 cell -->
+                <div class="card-image"> <!-- another grid with only 1 cell -->
+                    <img class="nothover" id="gallery-nothover" src="images/drawings/window.PNG" alt="idk yet."/>
+                    <img class="hover" id="gallery-hover" src="images/drawings/window_shine.PNG" alt="idk yet."/>
+                    <!-- only one visible at a time -->
+                </div>
+                <div class="card-text"> <!-- flex column -->
+                    <h1>Gallery</h1>
+                    <p>Explore the visuals.</p> <!-- appear on hover -->
+                </div>
+            </a>
+        </div>
+        
+        <div id="chapter-list"> <!-- grid -->
+            <div id="chapter-other">
+                <h1>Chapters</h1>
+                <div id="chapter-image">
+                    <img src="images/drawings/snowflake.PNG" alt="A drawing of a snowflake.">
+                </div>
+            </div>
+            <div id="chapter-holder" class="blue-scrollbar radial-darkblue-bg">
+                <div id="chapter-all">
+                <div class="chapter-card">
+                    <h1>1</h1> <!-- chapter number -->
+                    <div class="chapter-card-text">
+                        <h2>silent</h2> <!-- chapter name -->
+                        <p>speaks a thousand words?</p>
+                    </div> <!-- chapter name -->
+                    <div class="btn"><a href="chapter1.html">Read Chapter 1</a></div> <!-- read it button -->
+                </div>
+                <div class="chapter-card">
+                    <h1>2</h1> <!-- chapter number -->
+                    <div class="chapter-card-text">
+                        <h2>selfish</h2> <!-- chapter name -->
+                        <p>every man for themselves...</p>
+                    </div>
+                    <div class="btn"><a href="chapter2.html">Read Chapter 2</a></div> <!-- read it button -->
+                </div>
+                <div class="chapter-card">
+                    <h1>3</h1> <!-- chapter number -->
+                    <div class="chapter-card-text">
+                        <h2>???</h2> <!-- chapter name -->
+                        <p>???</p>
+                    </div>
+                    <div class="btn"><a class="wip">...In the Works</a></div> <!-- read it button -->
+                </div>
+                <div class="chapter-card">
+                    <h1>4</h1> <!-- chapter number -->
+                    <div class="chapter-card-text">
+                        <h2>???</h2> <!-- chapter name -->
+                        <p>???</p>
+                    </div>
+                    <div class="btn"><a class="wip">...In the Works</a></div> <!-- read it button -->
+                </div>
+                <div class="chapter-card">
+                    <h1>5</h1> <!-- chapter number -->
+                    <div class="chapter-card-text">
+                        <h2>???</h2> <!-- chapter name -->
+                        <p>???</p>
+                    </div>
+                    <div class="btn"><a class="wip">...In the Works</a></div> <!-- read it button -->
+                </div>
+                <div class="chapter-card">
+                    <h1>6</h1> <!-- chapter number -->
+                    <div class="chapter-card-text">
+                        <h2>release</h2> <!-- chapter name -->
+                        <p>your inhibitions</p>
+                    </div>
+                    <div class="btn"><a class="wip">...In the Works</a></div> <!-- read it button -->
+                </div>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <footer>
+            <p>Inhibitions by Julian Jiang</p>
+            <p>2026</p>
+        </footer>
+
+        <nav id="nav" class="collapse">
+            <div id="nav_snowflake-icon" class="spinback-animation" href=""><img src="images/drawings/snowflake.PNG" alt="Small icon of a snowflake"></div>
+            <ul id="nav_ul">
+<li><a href="index.html">home</a></li>
+<li><a class="on-this-page" href="directory.html">directory</a></li>
+<li><a href="about.html">about</a></li>
+<li><a href="gallery.html">gallery</a></li>
+            </ul>
+        </nav>
+        <script src="scripts/nav_hover-reveal.js"></script>  
+        
+    </body>
+</html>

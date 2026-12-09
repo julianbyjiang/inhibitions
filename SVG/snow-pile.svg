@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 934.38 51.46">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#linear-gradient);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="467.19" y1="51.46" x2="467.19" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".13" stop-color="#fff" stop-opacity=".99"/>
+      <stop offset=".26" stop-color="#fff" stop-opacity=".94"/>
+      <stop offset=".38" stop-color="#fff" stop-opacity=".86"/>
+      <stop offset=".51" stop-color="#fff" stop-opacity=".76"/>
+      <stop offset=".63" stop-color="#fff" stop-opacity=".62"/>
+      <stop offset=".75" stop-color="#fff" stop-opacity=".45"/>
+      <stop offset=".87" stop-color="#fff" stop-opacity=".25"/>
+      <stop offset=".99" stop-color="#fff" stop-opacity=".03"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <path class="cls-1" d="M0,51.46S19.53,3.72,185.95.07c78.86-1.73,137.23,29.63,213.87,31.39,76.64,1.76,146.83-20.83,208.03-20.83s119.62,22.99,205.11,19.36c100-4.25,121.43,21.48,121.43,21.48H0Z"/>
+  </g>
+</svg>

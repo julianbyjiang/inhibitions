@@ -1,0 +1,308 @@
+:root {
+    --navyblue: #191A34;
+    --darkblue: #084573;
+    --dustyblue: #4074A1;
+    --mediumblue: #2A7B9B;
+    --lightdustyblue: #8EB2D2;
+    --lightblue: #D7E9F9;
+    --lightcyan: #C8FAFD;
+    --babyyellow: #F9FBB3;
+}
+
+nav {
+    text-transform: capitalize;
+    position: fixed;
+    
+    z-index: 3;
+    height: 3em;
+    width: fit-content;
+
+    margin-top: 1.2em;
+    margin-left: 0;
+
+    display: flex;
+    align-items: center;
+    
+    background-color: var(--navyblue);
+
+    transition: background-color 0.2s ease, box-shadow 0.3s ease-out 0.2s;
+
+    padding-left: 3em;
+    padding-right: 0.8em;
+    padding: 0.6em;
+
+    border-radius: 0.2em 1.2em 1.2em 0.2em;
+    box-shadow: inset 0 2em 1.5em -2em var(--dustyblue);
+    
+    #nav_snowflake-icon {
+        width: 3em;
+    }
+
+    img {
+        cursor: pointer;
+        position: relative;
+        width: 100%;
+        rotate: 40deg;
+    }
+
+    ul {
+        transition: opacity 0.2s ease, width 0.4s ease, padding 0.4s ease;
+        visibility: visible;
+        width: fit-content;
+
+        opacity: 1;
+        display: flex;
+        justify-content: flex-start;
+        padding-left: 1.2em;
+        padding-right: 0.6em;
+        list-style-type: none;
+        gap: 1.2em;
+
+        font-size: 1.2em;
+
+        li {
+            transition: opacity 0.2s ease 0.2s;
+            opacity: 1;
+        }
+
+        a {
+            transition: color 0.2s ease;
+            &:active, &.on-this-page {
+                color: white;
+            }
+        }
+    }
+    &.collapse {
+        background: none;
+        box-shadow: none;
+        ul { 
+            width: 0;
+            padding: 0;
+            opacity: 0;
+
+            li { opacity: 0; }
+            a { display: none }
+        }
+    }
+}
+
+.spin-animation {
+    animation: spin 0.2s ease-out forwards;
+}
+
+.spinback-animation {
+    animation: spinback 0.2s ease-out forwards;
+}
+
+@keyframes spin {
+    from {
+        rotate: 32deg;
+    }
+    to { 
+        rotate: 65deg;
+    }
+}
+@keyframes spinback {
+    from {
+        rotate: 65deg;
+    }
+    to {
+        rotate: 32deg;
+    }
+}
+
+/* fade transition between pages (I cited these in /index.html)
+https://css-tricks.com/cross-document-view-transitions-part-1/
+https://css-tricks.com/7-view-transitions-recipes-to-try/
+*/
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+        types: zoom-rotate;
+    }
+
+    html:active-view-transition-type(zoom-rotate)::view-transition-old(root) {
+        animation: zoom-rotate-out 1s ease-in forwards;
+        transform-origin: center;
+    }
+
+    html:active-view-transition-type(zoom-rotate)::view-transition-new(root) {
+        animation: zoom-rotate-in 1s ease-out forwards;
+        transform-origin: center;
+    }
+
+    @keyframes zoom-rotate-out {
+        to {
+            transform: scale(random(1.1, 1.2)) rotate(-2deg);
+            opacity: 0.3;
+        }
+    }
+
+    @keyframes zoom-rotate-in {
+        from {
+            transform: scale(random(1.1, 1.2)) rotate(-2deg);
+            opacity: 0.3;
+        }
+    }
+    
+}
+
+h1, h2 { color: white; }
+
+h1, h3 { text-shadow: 0 0.01em 0.1em var(--navyblue); }
+
+h3 { color: var(--lightdustyblue); }
+
+a {
+    text-decoration: none;
+    color: var(--lightdustyblue);
+}
+
+a:hover {
+    color: var(--lightblue);
+}
+
+p {
+    color: var(--lightblue);
+}
+
+.radial-darkblue-bg {
+    /*background: #2A7B9B;*/
+    background-color: var(--navyblue);
+    background: radial-gradient(circle, var(--darkblue) 0%, var(--navyblue) 70%, var(--navyblue) 100%);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    a {
+        padding-left: 1em;
+        padding-right: 1em;
+        font-size: 1.2em;
+        background-color: var(--darkblue);
+        color: var(--lightdustyblue);
+        box-shadow: inset 0 0 0.4em 0.1em var(--lightdustyblue);
+        &:hover:not(.wip) {
+            color: white;
+            box-shadow: inset 0 0 0.4em 0.2em var(--lightcyan);
+        }
+        border-radius: 3em;
+        border-radius: random(2em, 4em) random(2em, 4em) random(2em, 4em) random(2em, 4em);
+        height: 2em;
+        text-align: center;
+        align-content: center;
+        
+        /* text-transform: lowercase; */
+    }
+}
+
+html {
+    background-color: var(--navyblue);
+}
+
+footer {
+    background-color: var(--navyblue);
+    display: flex;
+
+    justify-content: space-between;
+
+    text-align: center;
+    align-items: center;
+    
+    width: 100%;
+    padding: 2em;
+    padding-top: 0;
+    padding-bottom: 0;
+    height: 3.4em;
+
+    p { color: var(--lightdustyblue);} 
+}
+
+/* 
+I referenced https://developer.chrome.com/docs/css-ui/scrollbar-styling
+(I cited it in /index.html)
+*/
+
+.blue-scrollbar {
+    /* Width */
+    &::-webkit-scrollbar { 
+        width: 0.15em;
+    }
+  
+    /* Track */
+    &::-webkit-scrollbar-track {
+        background: none;
+    }
+  
+    /* Handle */
+    &::-webkit-scrollbar-thumb {
+        background: var(--lightdustyblue);
+        /*
+        border-top: 1em solid var(--navyblue);
+        border-bottom: 1em solid var(--navyblue);
+        */
+        border-radius: 0.35em;
+    }
+    
+    /* Handle on hover */
+    &::-webkit-scrollbar-thumb:hover {
+        background: var(--lightblue);
+    }
+}
+
+.page-scrollbar {
+    /* Width */
+    &::-webkit-scrollbar { 
+        width: 1em;
+    }
+  
+    /* Track */
+    &::-webkit-scrollbar-track {
+        background: var(--navyblue);
+    }
+  
+    /* Handle */
+    &::-webkit-scrollbar-thumb {
+        background: var(--dustyblue);
+        border: 0.5em solid var(--navyblue);
+        border-left-width: 0.2em;
+        /*
+        border-top: 1em solid var(--navyblue);
+        border-bottom: 1em solid var(--navyblue);
+        */
+    }
+    
+    /* Handle on hover */
+    &::-webkit-scrollbar-thumb:hover {
+        background: var(--mediumblue);
+    }
+}
+.about-scrollbar {
+    /* Width */
+    &::-webkit-scrollbar { 
+        width: 1em;
+    }
+  
+    /* Track */
+    &::-webkit-scrollbar-track {
+        background: var(--navyblue);
+        box-shadow: inset 0 0em 1em 0em var(--darkblue);
+    }
+  
+    /* Handle */
+    &::-webkit-scrollbar-thumb {
+        background: var(--darkblue);
+        box-shadow: inset 0 0em 0.5em 0em var(--navyblue), inset 0 0em 0.5em 0em var(--navyblue), inset 0 0em 0.5em 0em var(--navyblue);
+    }
+    
+    /* Handle on hover */
+    &::-webkit-scrollbar-thumb:hover {
+        background: var(--dustyblue);
+    }
+}

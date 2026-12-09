@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!--
+
+Fonts from Google Fonts
+
+I referenced the following 2 web sites in about_inspo-card.js and index_side-hover.js and gallery_album-select script file. 
+
+    Code copied from: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
+    Author: MDN
+    Name: EventTarget: addEventListener() method
+    Description: how to use addEventListener() in javascript
+    Date retrieved: Dec 6, 2026
+
+    Code copied from: https://developer.mozilla.org/en-US/docs/Web/API/Element/classList
+    Author: MDN
+    Name: Element: classList property
+    Description: how to use the classList property in javascript
+    Date retrieved: Dec 6, 2026
+
+I referenced the following 2 websites in style/colours.css to create the page transitions.
+
+    Code copied from: https://css-tricks.com/cross-document-view-transitions-part-1/
+    Author: CSS Tricks (article by Durgesh Rajubhai Pawar)
+    Name: Cross-Document View Transitions: The Gotchas Nobody Mentions
+    Description: Creating cross-document transitions
+    Date retrieved: Dec 5, 2026
+    
+    Code copied from: https://css-tricks.com/7-view-transitions-recipes-to-try/
+    Author: CSS Tricks (article by Sunkanmi Fafowora)
+    Name: 7 View Transitions Recipes to Try
+    Description: I altered the "Rotate in-out" transition
+    Date retrieved: Dec 5, 2026
+
+I referenced the next website for my custom scrollbars.
+
+    Code copied from: https://developer.chrome.com/docs/css-ui/scrollbar-styling
+    Author: Chrome for Developers (article by Bramus)
+    Name: Scrollbar styling
+    Description: Custom scrollbars
+    Date retrieved: Dec 1, 2026
+
+Also, the mailto can be accessed on the About page when you hover over the drawing of me!
+
+-->
+<html lang="en-ca" class="page-scrollbar">
+    <head>
+        <!-- GBDA228 Final Project by Julian Jiang -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Home :: Inhibitions by Julian Jiang</title>
+
+        <link rel="stylesheet" href="style/index-style.css">
+        <!--
+        Code copied from: https://www.w3schools.com/html/html_favicon.asp
+        Author: w3schools
+        Name: HTML Favicon
+        Description: I used it to change the Favicon of my website.
+        Date retrieved: Dec 8, 2026
+
+        I also used www.favicon.cc to make the ico
+        -->  
+        <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    </head>
+    <body>
+        <div id="main-flow">
+            <div id="hero" class="radial-darkblue-bg">
+                <div id="side-profile">
+                    <div id="side-profile-anchor">
+                    <img id="not-glare" class="nothover" src="images/drawings/sideprofile.PNG" alt="A drawing a young woman's (Bennie's) side profile looking forward."/>
+                    <img id="glare" class="hover" src="images/drawings/sideprofile_glare.PNG" alt="A drawing a young woman's (Bennie's) side profile looking to the side."/>
+                    </div>
+                </div>
+                <!-- if i have time, add another div here with other images that appear on hover of the buttons on top of bennie -->
+                <div id="hero-text">
+                    <h1 id="title">inhibitions</h1>
+                    <h3>A story on memories, perception, and self-forgiveness.</h3>
+                    <div id="buttons">
+                        <div class="btn"><a href="chapter1.html">Start Reading</a></div>
+                        <div class="btn"><a href="directory.html">Visit the Directory</a></div>
+                    </div>
+                </div>
+            </div>
+            <div id="about-section">
+                <div id="about-images">
+                    <img src="images/drawings/window_wide.PNG" alt="Wide glossy window.">
+                </div>
+                <div id="about-text">
+                    <h2>Behind the Screen</h2>
+                    <p>Inhibitions is a weekly-updated webnovel designed and written by Julian Jiang. Built from a collection of thoughts, to messy sketches on paper, to HTML on a screen.</p>
+                    <div class="btn"><a href="about.html">Learn About the Story</a></div>
+                </div>
+            </div>
+            <div id="gallery-section">
+                <div id="gallery-text">
+                    <h2>Gallery</h2>
+                    <p>A collection of sketches, layouts, and digital paintings from Inhibition’s.<br><strong>(Warning: Spoilers ahead!)</strong></p>
+                    <div class="btn"><a href="gallery.html">View Gallery</a></div>
+                </div>
+                <div id="gallery-images">
+                    <img src="images/drawings/photo_album_stack.PNG" alt="Messy stack of photo albums drawing.">
+                    <img src="images/drawings/window.PNG" alt="Blue window drawing.">
+                    <img src="images/drawings/pigeon_photoframe.PNG" alt="Framed photo of Pigeon.">
+                </div>
+            </div>
+        </div>
+        <footer>
+            <p>Inhibitions by Julian Jiang</p>
+            
+            <p>2026</p>
+        </footer>
+        
+        <nav id="nav" class="collapse">
+            <div id="nav_snowflake-icon" class="spinback-animation" href=""><img src="images/drawings/snowflake.PNG" alt="Small icon of a snowflake"></div>
+            <ul id="nav_ul">
+<li><a class="on-this-page" href="index.html">home</a></li>
+<li><a href="directory.html">directory</a></li>
+<li><a href="about.html">about</a></li>
+<li><a href="gallery.html">gallery</a></li>
+            </ul>
+        </nav>
+        <script src="scripts/nav_hover-reveal.js"></script>  
+
+        <script src="scripts/index_side-hover.js"></script>   
+    </body>
+</html>
